@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-
-// Importe os componentes e estilos da Swiper
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Swiper as SwiperCore } from 'swiper'; // Importa o tipo do Swiper
+import { Swiper as SwiperCore } from 'swiper';
+import { Navigation } from 'swiper/modules';
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import 'swiper/css';
+import 'swiper/css/navigation';
 
-// Seus dados e ícones permanecem exatamente os mesmos.
 const plans = [
     {
       level: "Basic",
@@ -62,11 +62,10 @@ const XIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
 );
 
-// Componente do Card separado para reutilização
 const PlanCard = ({ plan, isSelected, onClick }: any) => (
   <div
     onClick={onClick}
-    className={`cursor-pointer transition-transform duration-300 ease-in-out relative h-full ${isSelected ? "scale-105 z-10" : "hover:scale-102 z-0"}`}
+    className={`cursor-pointer transition-transform duration-300 ease-in-out relative h-full ${isSelected ? "scale-105 z-10" : "hover:scale-102 z-0 opacity-50 lg:opacity-100"}`}
   >
     <div
       style={{ '--gradient-from': plan.gradientFrom } as React.CSSProperties}
@@ -100,18 +99,14 @@ const PlanCard = ({ plan, isSelected, onClick }: any) => (
   </div>
 );
 
-
 const DetailsSection = () => {
-  const [selectedPlan, setSelectedPlan] = useState(1); // Continua começando com o plano 1 (Enterprise)
-  
-  // --- MUDANÇA 1: Criar um estado para armazenar a instância da Swiper ---
+  const [selectedPlan, setSelectedPlan] = useState(1);
   const [swiperInstance, setSwiperInstance] = useState<SwiperCore | null>(null);
 
-  // --- MUDANÇA 2: Criar uma função que atualiza o estado E comanda o carrossel ---
   const handlePlanSelection = (index: number) => {
     setSelectedPlan(index);
     if (swiperInstance) {
-      swiperInstance.slideTo(index); // Diz à Swiper para deslizar para o card clicado
+      swiperInstance.slideTo(index);
     }
   };
 
@@ -127,7 +122,7 @@ const DetailsSection = () => {
           </p>
         </div>
 
-        <div className="hidden lg:grid grid-cols-1 lg:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+        <div className="hidden lg:grid grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
           {plans.map((plan, index) => (
             <PlanCard
               key={index}
@@ -138,13 +133,25 @@ const DetailsSection = () => {
           ))}
         </div>
 
-        <div className="block lg:hidden">
+        <div className="block lg:hidden relative">
+          <button className="swiper-prev-el absolute left-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 p-1">
+            <ChevronLeft size={32} />
+          </button>
+          <button className="swiper-next-el absolute right-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 p-1">
+            <ChevronRight size={32} />
+          </button>
+
           <Swiper
+            modules={[Navigation]}
+            navigation={{
+              prevEl: '.swiper-prev-el',
+              nextEl: '.swiper-next-el',
+            }}
             initialSlide={1} 
             onSwiper={setSwiperInstance} 
-            slidesPerView={2}
+            slidesPerView={1.2}
             centeredSlides={true}
-            spaceBetween={24}
+            spaceBetween={20}
             onSlideChange={(swiper) => setSelectedPlan(swiper.realIndex)}
             className="py-6"
           >
@@ -153,7 +160,7 @@ const DetailsSection = () => {
                 <PlanCard
                   plan={plan}
                   isSelected={selectedPlan === index}
-                  onClick={() => handlePlanSelection(index)} // Usa a nova função de clique
+                  onClick={() => handlePlanSelection(index)}
                 />
               </SwiperSlide>
             ))}

@@ -44,6 +44,14 @@ const Newsletter = () => {
       .b24-form-wrapper > div:last-child {
         display: none !important;
       }
+      @media (max-width: 768px) {
+        .b24-form-header {
+          padding: 20px !important;
+        }
+        .b24-form-header-title {
+          font-size: 24px !important;
+        }
+      }
     `;
     styleElement.innerHTML = cssStyles;
     document.head.appendChild(styleElement);
@@ -85,17 +93,19 @@ const Newsletter = () => {
   }, []);
 
   return (
-    <section id="newsletter" className="bg-white py-0">
-      <div className="section-container opacity-0 animate-on-scroll">
+    <section id="newsletter" className="bg-white py-16 md:py-0">
+      <div className="section-container opacity-0 animate-on-scroll px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto flex flex-col items-center">
           <div className="flex items-center gap-4 mb-6">
           </div>
           
-          <h2 className="text-5xl font-display font-bold mb-4 text-center">Não perca tempo e clientes com sistemas obsoletos</h2>
-          <p className="text-xl text-gray-700 mb-10 text-center">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6 text-center leading-tight">
+            Não perca tempo e clientes com sistemas obsoletos
+          </h2>
+          <p className="text-lg sm:text-xl text-gray-700 mb-10 text-center max-w-3xl">
             Adote praticidade na comunicação com seu Cliente e revolucione sua empresa.
           </p>
-          <div id="bitrix24-form-container" className="w-full max-w-2xl"></div>
+          <div id="bitrix24-form-container" className="w-full max-w-2xl shadow-2xl rounded-[1.5rem] overflow-hidden"></div>
         </div>
       </div>
     </section>
