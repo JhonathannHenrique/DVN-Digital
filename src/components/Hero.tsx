@@ -60,7 +60,7 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex items-center justify-center bg-cover bg-center pt-24 pb-12 lg:pt-0 lg:pb-0"
+      className="relative w-full min-h-screen flex items-center justify-center bg-cover bg-center pt-32 pb-16 lg:pt-0 lg:pb-0"
       style={{ backgroundImage: 'url("/Header-background.webp")' }}
     >
       <div className="container px-6 sm:px-10 lg:px-8 mx-auto relative z-10">
@@ -95,19 +95,34 @@ const Hero = () => {
               Acompanhe seus agendamentos, horários de pico e a performance em um painel fácil e prático de usar.
             </p>
 
-            <a
-              href="#pricing"
-              className="mt-10 inline-flex items-center justify-center group text-white font-bold text-xl lg:text-base w-full sm:w-auto"
-              style={{
-                backgroundColor: '#FE5C02',
-                borderRadius: '999px',
-                padding: '22px 48px',
-                boxShadow: '0 12px 30px rgba(254, 92, 2, 0.4)',
-              }}
-            >
-              Conheça os Planos
-              <ArrowRight className="ml-3 w-7 h-7 lg:w-5 lg:h-5 transition-transform group-hover:translate-x-2" />
-            </a>
+            <div className="mt-10 w-full sm:w-auto">
+              <style dangerouslySetInnerHTML={{ __html: `
+                .btn-depth {
+                  background-color: #FE5C02;
+                  border-radius: 999px;
+                  padding: 22px 48px;
+                  box-shadow: 0 8px 0 #C44600, 0 15px 30px rgba(254, 92, 2, 0.4);
+                  transition: all 0.2s ease;
+                  position: relative;
+                  top: 0;
+                }
+                .btn-depth:hover {
+                  top: -2px;
+                  box-shadow: 0 10px 0 #C44600, 0 20px 35px rgba(254, 92, 2, 0.5);
+                }
+                .btn-depth:active {
+                  top: 6px;
+                  box-shadow: 0 2px 0 #C44600, 0 5px 10px rgba(254, 92, 2, 0.3);
+                }
+              `}} />
+              <a
+                href="#pricing"
+                className="btn-depth inline-flex items-center justify-center group text-white font-bold text-xl lg:text-base w-full sm:w-auto"
+              >
+                Conheça os Planos
+                <ArrowRight className="ml-3 w-7 h-7 lg:w-5 lg:h-5 transition-transform group-hover:translate-x-2" />
+              </a>
+            </div>
           </div>
 
         </div>
