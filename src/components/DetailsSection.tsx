@@ -1,58 +1,51 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Swiper as SwiperCore } from 'swiper';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import 'swiper/css';
 import 'swiper/css/navigation';
 
 const plans = [
-    {
-      level: "Basic",
-      price: "R$ 59/mês",
-      textColor: "text-amber-500",
-      buttonGradient: "bg-gradient-to-r from-amber-400 to-yellow-500",
-      buttonHover: "hover:brightness-110",
-      gradientFrom: "rgba(245, 158, 11, 0.25)",
-      features: [
-        { text: "Lading Page Profissional", included: true },
-        { text: "Sincronização com Google Agenda", included: true },
-        { text: "Lembretes de Agendamento por E-mail", included: true },
-        { text: "Confirmações e Lembretes via WhatsApp", included: false },
-        { text: "Agendamento Direto pelo WhatsApp", included: false },
-      ],
-    },
-    {
-      level: "Enterprise",
-      price: "R$ 99/mês",
-      textColor: "text-orange-500",
-      buttonGradient: "bg-gradient-to-r from-orange-500 to-red-500",
-      buttonHover: "hover:brightness-110",
-      gradientFrom: "rgba(249, 115, 22, 0.25)",
-      isRecommended: true,
-      features: [
-        { text: "Lading Page Personalizada com a sua Marca", included: true },
-        { text: "Sincronização com Google Agenda", included: true },
-        { text: "Lembretes de Agendamento por E-mail", included: true },
-        { text: "Confirmações e Lembretes via WhatsApp", included: true },
-        { text: "Agendamento Direto pelo WhatsApp", included: false },
-      ],
-    },
-    {
-      level: "Premium",
-      price: "R$ 149/mês",
-      textColor: "text-indigo-600",
-      buttonGradient: "bg-gradient-to-r from-indigo-600 to-violet-700",
-      buttonHover: "hover:brightness-110",
-      gradientFrom: "rgba(79, 70, 229, 0.25)",
-      features: [
-        { text: "Lading Page Personalizada com a sua Marca", included: true },
-        { text: "Dominio Personalizado", included: true },
-        { text: "Múltiplas Agendas (por Profissional ou Serviço)", included: true },
-        { text: "Confirmações e Lembretes via WhatsApp", included: true },
-        { text: "Agendamento Direto pelo WhatsApp", included: true },
-      ],
-    },
+  {
+    level: "Basic",
+    price: "R$ 59/mês",
+    textColor: "text-amber-500",
+    buttonGradient: "from-amber-400 to-yellow-500",
+    features: [
+      { text: "Lading Page Profissional", included: true },
+      { text: "Sincronização com Google Agenda", included: true },
+      { text: "Lembretes de Agendamento por E-mail", included: true },
+      { text: "Confirmações e Lembretes via WhatsApp", included: false },
+      { text: "Agendamento Direto pelo WhatsApp", included: false },
+    ],
+  },
+  {
+    level: "Enterprise",
+    price: "R$ 99/mês",
+    textColor: "text-orange-500",
+    buttonGradient: "from-orange-500 to-red-500",
+    isRecommended: true,
+    features: [
+      { text: "Lading Page Personalizada com a sua Marca", included: true },
+      { text: "Sincronização com Google Agenda", included: true },
+      { text: "Lembretes de Agendamento por E-mail", included: true },
+      { text: "Confirmações e Lembretes via WhatsApp", included: true },
+      { text: "Agendamento Direto pelo WhatsApp", included: false },
+    ],
+  },
+  {
+    level: "Premium",
+    price: "R$ 149/mês",
+    textColor: "text-indigo-600",
+    buttonGradient: "from-indigo-600 to-violet-700",
+    features: [
+      { text: "Lading Page Personalizada com a sua Marca", included: true },
+      { text: "Dominio Personalizado", included: true },
+      { text: "Múltiplas Agendas (por Profissional ou Serviço)", included: true },
+      { text: "Confirmações e Lembretes via WhatsApp", included: true },
+      { text: "Agendamento Direto pelo WhatsApp", included: true },
+    ],
+  },
 ];
 
 const CheckIcon = () => (
@@ -62,38 +55,87 @@ const XIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" /></svg>
 );
 
-const PlanCard = ({ plan, isSelected, onClick }: any) => (
+const InteractiveButton = ({ isSelected, gradientClass, children, planName }) => {
+  const btnRef = useRef(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e) => {
+    if (!btnRef.current) return;
+    const rect = btnRef.current.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  const whatsappNumber = "5547992085144";
+  const message = encodeURIComponent(`Olá, tudo bem?\nEu vim pelo site, e me interessei pelo plano ${planName}, poderia me falar mais sobre ele?`);
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+  return (
+    <a
+      href={isSelected ? whatsappLink : "#"}
+      target={isSelected ? "_blank" : "_self"}
+      rel="noopener noreferrer"
+      ref={btnRef}
+      onMouseMove={handleMouseMove}
+      className={`relative w-full mt-auto px-6 py-4 text-white font-bold rounded-2xl overflow-hidden transition-all duration-300 group/btn flex items-center justify-center
+        ${isSelected
+          ? `bg-gradient-to-r ${gradientClass} shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:scale-[1.02]`
+          : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
+      onClick={(e) => {
+        if (!isSelected) e.preventDefault();
+      }}
+    >
+      {isSelected && (
+        <div
+          className="absolute inset-0 pointer-events-none opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(circle 80px at ${mousePos.x}px ${mousePos.y}px, rgba(255,255,255,0.3), transparent)`
+          }}
+        />
+      )}
+      <span className="relative z-10">{children}</span>
+    </a>
+  );
+};
+
+const PlanCard = ({ plan, isSelected, onClick }) => (
   <div
     onClick={onClick}
-    className={`cursor-pointer transition-transform duration-300 ease-in-out relative h-full ${isSelected ? "scale-105 z-10" : "hover:scale-102 z-0 opacity-50 lg:opacity-100"}`}
+    className={`group cursor-pointer transition-all duration-500 ease-out relative p-[2px] rounded-3xl h-full 
+      ${isSelected
+        ? "scale-100 lg:scale-105 z-10 shadow-[0_20px_50px_rgba(0,0,0,0.1)]"
+        : "z-0 scale-95 opacity-80 lg:opacity-90 hover:opacity-100"
+      }`}
   >
-    <div
-      style={{ '--gradient-from': plan.gradientFrom } as React.CSSProperties}
-      className={`h-full bg-white rounded-2xl shadow-lg overflow-hidden relative border
-        ${isSelected ? 'border-gray-300' : 'border-transparent'}
-        before:content-[''] before:absolute before:inset-x-0 before:top-0 before:h-2/3
-        before:bg-gradient-to-b before:from-[var(--gradient-from)] before:to-transparent
-        before:transition-opacity before:duration-500 before:ease-in-out before:pointer-events-none
-        ${isSelected ? 'before:opacity-100' : 'before:opacity-0'}
-        ${plan.isRecommended ? 'shadow-2xl' : ''}`}
-    >
-      <div className="p-8 relative z-10 flex flex-col h-full">
-        <h3 className={`text-3xl font-bold text-center ${plan.textColor}`}>{plan.level}</h3>
-        <p className="text-4xl font-bold text-center text-gray-900 my-10">{plan.price}</p>
-        <ul className="space-y-5 mb-8">
-          {plan.features.map((feature: any, i: number) => (
-            <li key={i} className="flex items-center gap-3">
-              {feature.included ? <CheckIcon /> : <XIcon />}
-              <span className="text-gray-700">{feature.text}</span>
+    {isSelected && (
+      <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+        <div className="absolute inset-[-100%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent,transparent,#312551,#205EA7,#FF5E00,transparent,transparent)]" />
+      </div>
+    )}
+
+    <div className="relative h-full bg-white rounded-[22px] overflow-hidden flex flex-col z-10">
+      <div className="p-8 flex flex-col h-full">
+        <h3 className={`text-2xl font-bold text-center ${plan.textColor}`}>{plan.level}</h3>
+        <p className="text-4xl font-bold text-center text-gray-900 my-8">{plan.price}</p>
+
+        <ul className="space-y-4 mb-8 flex-grow">
+          {plan.features.map((feature, i) => (
+            <li key={i} className="flex items-start gap-3">
+              <div className="mt-1">{feature.included ? <CheckIcon /> : <XIcon />}</div>
+              <span className="text-gray-600 text-sm font-medium">{feature.text}</span>
             </li>
           ))}
         </ul>
-        <button
-          className={`w-full mt-auto px-6 py-3 text-white font-semibold rounded-lg transition-all duration-300 transform
-            ${isSelected ? `${plan.buttonGradient} ${plan.buttonHover} scale-100` : 'bg-gray-300 scale-95'}`}
+
+        <InteractiveButton 
+          isSelected={isSelected} 
+          gradientClass={plan.buttonGradient}
+          planName={plan.level}
         >
           Selecionar Plano
-        </button>
+        </InteractiveButton>
       </div>
     </div>
   </div>
@@ -101,17 +143,26 @@ const PlanCard = ({ plan, isSelected, onClick }: any) => (
 
 const DetailsSection = () => {
   const [selectedPlan, setSelectedPlan] = useState(1);
-  const [swiperInstance, setSwiperInstance] = useState<SwiperCore | null>(null);
+  const [swiperInstance, setSwiperInstance] = useState(null);
 
-  const handlePlanSelection = (index: number) => {
+  const handlePlanSelection = (index) => {
     setSelectedPlan(index);
-    if (swiperInstance) {
+    if (swiperInstance && swiperInstance.activeIndex !== index) {
       swiperInstance.slideTo(index);
     }
   };
 
   return (
-    <section id="pricing" className="w-full bg-gray-50/50 py-16 sm:py-24">
+    <section id="pricing" className="w-full bg-gray-50/50 py-16 sm:py-24 overflow-hidden">
+      <style dangerouslySetInnerHTML={{
+        __html: `
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        .swiper { overflow: visible !important; }
+      `}} />
+
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-display text-gray-800 font-bold">
@@ -122,23 +173,24 @@ const DetailsSection = () => {
           </p>
         </div>
 
-        <div className="hidden lg:grid grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
+        <div className="hidden lg:grid grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto px-4">
           {plans.map((plan, index) => (
             <PlanCard
               key={index}
               plan={plan}
               isSelected={selectedPlan === index}
-              onClick={() => handlePlanSelection(index)} 
+              onClick={() => handlePlanSelection(index)}
             />
           ))}
         </div>
 
-        <div className="block lg:hidden relative">
-          <button className="swiper-prev-el absolute left-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 p-1">
-            <ChevronLeft size={32} />
+      <div className="block lg:hidden relative px-4">
+          <button className="swiper-prev-el absolute left-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 hover:text-gray-600 transition-colors">
+            <ChevronLeft size={40} strokeWidth={1.5} />
           </button>
-          <button className="swiper-next-el absolute right-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 p-1">
-            <ChevronRight size={32} />
+          
+          <button className="swiper-next-el absolute right-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 hover:text-gray-600 transition-colors">
+            <ChevronRight size={40} strokeWidth={1.5} />
           </button>
 
           <Swiper
@@ -149,14 +201,14 @@ const DetailsSection = () => {
             }}
             initialSlide={1} 
             onSwiper={setSwiperInstance} 
-            slidesPerView={1.2}
+            slidesPerView={1.15}
             centeredSlides={true}
             spaceBetween={20}
-            onSlideChange={(swiper) => setSelectedPlan(swiper.realIndex)}
-            className="py-6"
+            onSlideChange={(swiper) => setSelectedPlan(swiper.activeIndex)}
+            className="!py-10"
           >
             {plans.map((plan, index) => (
-              <SwiperSlide key={index}>
+              <SwiperSlide key={index} className="h-auto">
                 <PlanCard
                   plan={plan}
                   isSelected={selectedPlan === index}
@@ -166,7 +218,6 @@ const DetailsSection = () => {
             ))}
           </Swiper>
         </div>
-
       </div>
     </section>
   );

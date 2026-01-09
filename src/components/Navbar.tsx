@@ -8,7 +8,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -18,31 +18,61 @@ const Navbar = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const closeMenuAndScroll = (targetId: string = '') => {
+  // Função que lida com o scroll e fecha o menu
+  const closeMenuAndScroll = (targetId = '') => {
     setIsMenuOpen(false);
     document.body.style.overflow = 'unset';
     
     if (targetId) {
       const element = document.querySelector(targetId);
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        // Calcula um offset se a navbar for fixa (ajuste o valor conforme necessário)
+        const offset = 80; 
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = element.getBoundingClientRect().top;
+        const elementPosition = elementRect - bodyRect;
+        const offsetPosition = elementPosition - offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
       }
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  // Mapeamento dos links para facilitar a manutenção
+  const navLinks = [
+    { name: "Home", target: "" },
+    { name: "Planos", target: "#pricing" },
+    { name: "Contato", target: "#newsletter" },
+  ];
+
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-[100] transition-all duration-300",
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-md py-4" : "bg-transparent py-6"
+        "fixed left-0 right-0 z-[100] transition-all duration-700 ease-in-out flex justify-center px-4",
+        isScrolled ? "top-6" : "top-0"
       )}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative flex items-center justify-between">
+      <div 
+        style={{
+          backdropFilter: isScrolled ? "blur(30px) saturate(180%) brightness(1.1)" : "none",
+          WebkitBackdropFilter: isScrolled ? "blur(30px) saturate(180%) brightness(1.1)" : "none",
+        }}
+        className={cn(
+          "transition-all duration-700 ease-in-out flex items-center justify-between relative",
+          isScrolled 
+            ? "w-full max-w-6xl bg-white/70 border border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[40px] py-4 px-10" 
+            : "w-full container bg-transparent py-8 px-6 border-transparent"
+        )}
+      >
+        {/* Logo */}
         <a
           href="#"
-          className="md:flex items-center max-md:absolute max-md:left-1/2 max-md:-translate-x-1/2 z-[101]"
+          className="flex items-center z-[101]"
           onClick={(e) => {
             e.preventDefault();
             closeMenuAndScroll();
@@ -51,49 +81,57 @@ const Navbar = () => {
           <img
             src="./favicon.ico"
             alt="DVN Logo"
-            className="h-12 sm:h-14 md:h-16 w-auto transition-transform hover:scale-105"
+            className={cn(
+              "transition-all duration-500 hover:scale-110",
+              isScrolled ? "h-11" : "h-14 sm:h-16 md:h-20"
+            )}
           />
         </a>
 
-        <nav className="hidden md:flex items-center space-x-10 ml-auto">
-          <a href="#" className="text-lg font-semibold text-gray-800 hover:text-[#FE5C02] transition-colors" onClick={(e) => { e.preventDefault(); closeMenuAndScroll(); }}>Home</a>
-          <a href="#pricing" className="text-lg font-semibold text-gray-800 hover:text-[#FE5C02] transition-colors">Planos</a>
-          <a href="#newsletter" className="text-lg font-semibold text-gray-800 hover:text-[#FE5C02] transition-colors">Contato</a>
+        {/* LINKS DESKTOP - CORRIGIDOS AQUI */}
+        <nav className="hidden md:flex items-center space-x-12">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.target || "#"}
+              className="text-lg font-bold text-gray-900 transition-all duration-300 hover:text-[#FE5C02]"
+              onClick={(e) => {
+                e.preventDefault(); // Impede o salto brusco do navegador
+                closeMenuAndScroll(link.target);
+              }}
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
 
+        {/* Botão Mobile */}
         <button
-          className="md:hidden p-2 text-gray-900 focus:outline-none ml-auto z-[101]"
+          className="md:hidden p-2 text-gray-900 focus:outline-none z-[101]"
           onClick={toggleMenu}
         >
           {isMenuOpen ? <X size={36} /> : <Menu size={36} />}
         </button>
 
+        {/* Menu Mobile */}
         <div className={cn(
-          "absolute top-[70px] right-4 w-64 bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 py-3 md:hidden transition-all duration-300 origin-top-right z-[100]",
+          "absolute top-[110%] right-0 w-full max-w-[300px] transition-all duration-500 origin-top-right z-[100]",
           isMenuOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-4 pointer-events-none"
         )}>
-          <nav className="flex flex-col">
-            <a
-              href="#"
-              className="px-6 py-4 text-xl font-bold text-gray-900 active:bg-gray-50 flex items-center"
-              onClick={(e) => { e.preventDefault(); closeMenuAndScroll(); }}
-            >
-              Home
-            </a>
-            <a
-              href="#pricing"
-              className="px-6 py-4 text-xl font-bold text-gray-900 active:bg-gray-50 border-t border-gray-50 flex items-center"
-              onClick={() => closeMenuAndScroll('#pricing')}
-            >
-              Planos
-            </a>
-            <a
-              href="#newsletter"
-              className="px-6 py-4 text-xl font-bold text-gray-900 active:bg-gray-50 border-t border-gray-50 flex items-center"
-              onClick={() => closeMenuAndScroll('#newsletter')}
-            >
-              Contato
-            </a>
+          <nav className="flex flex-col bg-white/95 backdrop-blur-2xl rounded-[32px] shadow-[0_20px_60px_rgba(0,0,0,0.2)] border border-white overflow-hidden">
+            {navLinks.map((link) => (
+              <a 
+                key={link.name + "-mobile"}
+                href={link.target || "#"}
+                className="px-8 py-6 text-xl font-bold text-gray-900 hover:bg-gray-50 border-t first:border-t-0 border-gray-100 transition-colors"
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeMenuAndScroll(link.target);
+                }}
+              >
+                {link.name}
+              </a>
+            ))}
           </nav>
         </div>
       </div>
