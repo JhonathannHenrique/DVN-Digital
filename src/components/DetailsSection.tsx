@@ -60,7 +60,7 @@ const InteractiveButton = ({ isSelected, gradientClass, children, planName }) =>
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
-    if (!btnRef.current) return;
+    if (!btnRef.current || !isSelected) return;
     const rect = btnRef.current.getBoundingClientRect();
     setMousePos({
       x: e.clientX - rect.left,
@@ -74,18 +74,15 @@ const InteractiveButton = ({ isSelected, gradientClass, children, planName }) =>
 
   return (
     <a
-      href={isSelected ? whatsappLink : "#"}
-      target={isSelected ? "_blank" : "_self"}
+      href={whatsappLink}
+      target="_blank"
       rel="noopener noreferrer"
       ref={btnRef}
       onMouseMove={handleMouseMove}
-      className={`relative w-full mt-auto px-6 py-4 text-white font-bold rounded-2xl overflow-hidden transition-all duration-300 group/btn flex items-center justify-center
+      className={`relative w-full mt-auto px-6 py-4 font-bold rounded-2xl overflow-hidden transition-all duration-500 group/btn flex items-center justify-center
         ${isSelected
-          ? `bg-gradient-to-r ${gradientClass} shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:scale-[1.02]`
-          : 'bg-gray-100 text-gray-400 cursor-not-allowed'}`}
-      onClick={(e) => {
-        if (!isSelected) e.preventDefault();
-      }}
+          ? `bg-gradient-to-r ${gradientClass} text-white shadow-lg scale-[1.02]`
+          : 'bg-gray-100 text-gray-400 hover:bg-gray-200'}`}
     >
       {isSelected && (
         <div
@@ -117,14 +114,20 @@ const PlanCard = ({ plan, isSelected, onClick }) => (
 
     <div className="relative h-full bg-white rounded-[22px] overflow-hidden flex flex-col z-10">
       <div className="p-8 flex flex-col h-full">
-        <h3 className={`text-2xl font-bold text-center ${plan.textColor}`}>{plan.level}</h3>
-        <p className="text-4xl font-bold text-center text-gray-900 my-8">{plan.price}</p>
+        <h3 className={`text-2xl font-bold text-center transition-colors duration-300 ${isSelected ? plan.textColor : 'text-gray-400'}`}>
+          {plan.level}
+        </h3>
+        <p className={`text-4xl font-bold text-center my-8 transition-colors duration-300 ${isSelected ? 'text-gray-900' : 'text-gray-300'}`}>
+          {plan.price}
+        </p>
 
         <ul className="space-y-4 mb-8 flex-grow">
           {plan.features.map((feature, i) => (
             <li key={i} className="flex items-start gap-3">
               <div className="mt-1">{feature.included ? <CheckIcon /> : <XIcon />}</div>
-              <span className="text-gray-600 text-sm font-medium">{feature.text}</span>
+              <span className={`text-sm font-medium transition-colors duration-300 ${isSelected ? 'text-gray-600' : 'text-gray-400'}`}>
+                {feature.text}
+              </span>
             </li>
           ))}
         </ul>
@@ -169,7 +172,7 @@ const DetailsSection = () => {
             Escolha o plano perfeito para você
           </h2>
           <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
-            Soluções escaláveis para o seu negócio decolar. Comece hoje mesmo e otimize seus agendamentos.
+            Todos os planos estão disponíveis para contratação imediata via WhatsApp.
           </p>
         </div>
 
@@ -184,7 +187,7 @@ const DetailsSection = () => {
           ))}
         </div>
 
-      <div className="block lg:hidden relative px-4">
+        <div className="block lg:hidden relative px-4">
           <button className="swiper-prev-el absolute left-0 top-1/2 -translate-y-1/2 z-20 text-gray-400 hover:text-gray-600 transition-colors">
             <ChevronLeft size={40} strokeWidth={1.5} />
           </button>

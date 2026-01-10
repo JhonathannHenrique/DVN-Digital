@@ -59,8 +59,8 @@ const Navbar = () => {
     >
       <div 
         style={{
-          backdropFilter: isScrolled ? "blur(30px) saturate(180%) brightness(1.1)" : "none",
-          WebkitBackdropFilter: isScrolled ? "blur(30px) saturate(180%) brightness(1.1)" : "none",
+          backdropFilter: isScrolled ? "blur(5px) saturate(200%) brightness(1.1)" : "none",
+          WebkitBackdropFilter: isScrolled ? "blur(5px) saturate(180%) brightness(1.1)" : "none",
         }}
         className={cn(
           "transition-all duration-700 ease-in-out flex items-center justify-between relative",
@@ -88,7 +88,6 @@ const Navbar = () => {
           />
         </a>
 
-        {/* LINKS DESKTOP - CORRIGIDOS AQUI */}
         <nav className="hidden md:flex items-center space-x-12">
           {navLinks.map((link) => (
             <a

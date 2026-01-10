@@ -4,11 +4,9 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SpecsSection from "@/components/SpecsSection";
 import DetailsSection from "@/components/DetailsSection";
-import ImageShowcaseSection from "@/components/ImageShowcaseSection";
-import Features from "@/components/Features";
-import Testimonials from "@/components/Testimonials";
-import Newsletter from "@/components/Newsletter";
-import MadeByHumans from "@/components/MadeByHumans";
+import Features from "@/components/Solutions";
+import Newsletter from "@/components/Contact";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   useEffect(() => {
@@ -62,7 +60,7 @@ const Index = () => {
         <DetailsSection />
         <Features />
         <Newsletter />
-        <MadeByHumans />
+        <Footer />
       </main>
     </div>
   );

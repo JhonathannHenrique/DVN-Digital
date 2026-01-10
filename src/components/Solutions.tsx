@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-// O componente FeatureCard permanece o mesmo
 interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
@@ -56,7 +55,7 @@ const FeatureCard = ({ icon, title, description, index }: FeatureCardProps) => {
 };
 
 
-const Features = () => {
+const Solutions = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -144,4 +143,4 @@ const Features = () => {
   );
 };
 
-export default Features;
+export default Solutions;
