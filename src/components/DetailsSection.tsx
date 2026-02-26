@@ -8,7 +8,7 @@ import 'swiper/css/navigation';
 const plans = [
   {
     level: "Basic",
-    price: "R$ 59/mês",
+    price: "R$ 99/mês",
     textColor: "text-amber-500",
     buttonGradient: "from-amber-400 to-yellow-500",
     features: [
@@ -21,7 +21,7 @@ const plans = [
   },
   {
     level: "Enterprise",
-    price: "R$ 99/mês",
+    price: "R$ 149/mês",
     textColor: "text-orange-500",
     buttonGradient: "from-orange-500 to-red-500",
     isRecommended: true,
@@ -35,7 +35,7 @@ const plans = [
   },
   {
     level: "Premium",
-    price: "R$ 149/mês",
+    price: "R$ 189/mês",
     textColor: "text-indigo-600",
     buttonGradient: "from-indigo-600 to-violet-700",
     features: [

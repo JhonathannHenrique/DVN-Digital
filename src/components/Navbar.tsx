@@ -23,9 +23,9 @@ const Navbar = () => {
     setIsMenuOpen(false);
     document.body.style.overflow = 'unset';
     
-    if (targetId) {
+    if (targetId) { 
       const element = document.querySelector(targetId);
-      if (element) {
+      if (element) { 
         // Calcula um offset se a navbar for fixa (ajuste o valor conforme necessário)
         const offset = 80; 
         const bodyRect = document.body.getBoundingClientRect().top;
