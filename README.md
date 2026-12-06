@@ -1,69 +1,71 @@
-# Welcome to your Lovable project
+# DVN Digital · Landing page
 
-## Project info
+Landing page de vendas desenvolvida para a DVN Digital, que oferece uma plataforma de gestão de agendamentos para pequenos negócios.
 
-**URL**: https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727
+**Acesse:** https://dvndigital.vercel.app
 
-## How can I edit this code?
+## Sobre
 
-There are several ways of editing your application.
+A página apresenta o produto, compara os planos e leva o visitante a falar com a empresa, pelo WhatsApp a partir do plano escolhido ou por um formulário de contato integrado ao CRM Bitrix24. É uma página única em React com TypeScript, montada sobre uma base gerada no Lovable (Vite + shadcn/ui) e depois personalizada no código.
 
-**Use Lovable**
+## Funcionalidades
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727) and start prompting.
+- **Hero** com a imagem do painel de agendamento girando em 3D conforme o mouse (desligado no celular).
+- **Soluções**: cartões com os pontos fortes do produto (agenda online, lembretes pelo WhatsApp, página própria do negócio).
+- **Planos** (Basic, Premium e Enterprise) em carrossel com Swiper, com o que cada um inclui e não inclui. O botão de cada plano abre o WhatsApp com uma mensagem pronta citando o plano.
+- **Contato** com o formulário do Bitrix24 incorporado e estilizado para seguir a identidade da página.
+- Menu fixo com efeito de vidro (blur) e menu móvel, rolagem suave entre seções e animações de entrada ao rolar a página.
+- Layout responsivo.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tecnologias
 
-**Use your preferred IDE**
+- React 18 e TypeScript
+- Vite 5 (com `@vitejs/plugin-react-swc`)
+- Tailwind CSS e componentes shadcn/ui (Radix UI)
+- Swiper (carrossel dos planos)
+- React Router
+- Bitrix24 (formulário de captação de leads)
+- ESLint
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Como rodar
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Pré-requisito: Node.js 18 ou superior.
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+npm install
+npm run dev       # ambiente de desenvolvimento
+npm run build     # build de produção em dist/
+npm run preview   # serve o build localmente
+npm run lint
 ```
 
-**Edit a file directly in GitHub**
+Não usa variáveis de ambiente.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Estrutura
 
-**Use GitHub Codespaces**
+```
+src/
+├── App.tsx                    # rotas (página inicial e 404)
+├── pages/
+│   ├── Index.tsx              # monta as seções da landing page
+│   └── NotFound.tsx
+├── components/
+│   ├── Navbar.tsx             # menu fixo e menu móvel
+│   ├── Hero.tsx               # abertura com efeito 3D
+│   ├── SpecsSection.tsx       # frase de destaque
+│   ├── DetailsSection.tsx     # planos e botões de WhatsApp
+│   ├── Solutions.tsx          # soluções do produto
+│   ├── Contact.tsx            # formulário Bitrix24
+│   ├── Footer.tsx
+│   └── ui/                    # componentes shadcn/ui
+├── hooks/
+└── lib/
+public/                        # imagens, logo e fonte
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Autor
 
-## What technologies are used for this project?
+**Jhonathan Henrique**, desenvolvedor de software, formado em Análise e Desenvolvimento de Sistemas e cursando pós-graduação em Engenharia de Software. Santa Catarina.
 
-This project is built with .
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/35d72d2e-6e25-40e5-9b0c-c0d1a7c1b727) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+- Site: [jhonathanhenrique.com.br](https://jhonathanhenrique.com.br)
+- LinkedIn: [linkedin.com/in/jhonathannhenrique](https://www.linkedin.com/in/jhonathannhenrique/)
